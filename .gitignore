@@ -1,0 +1,42 @@
+# Secrets — NEVER commit these
+*.env
+.env
+config/secrets.json
+config/credentials.json
+
+# Azure credentials
+.azure/
+
+# Databricks token files
+.databrickscfg
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Delta Lake checkpoint dirs (local)
+_checkpoints/
+_delta_log/
+
+# Logs
+*.log
+logs/
