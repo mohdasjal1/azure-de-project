@@ -37,15 +37,35 @@ Build a **production-quality, end-to-end data engineering pipeline** on Azure + 
 
 ---
 
-## 📦 Dataset (TO BE FILLED AFTER SESSION 1 SELECTION)
+## 📦 Dataset (LOCKED — Session 2)
 
 ```
-Dataset Name     : [FILL AFTER SELECTION]
-Domain           : [FILL AFTER SELECTION]
-Source URL       : [FILL AFTER SELECTION]
-Data Format      : [FILL AFTER SELECTION]
-Update Frequency : [FILL AFTER SELECTION]
-Volume           : [FILL AFTER SELECTION]
+Dataset Name     : Crypto Market Microstructure Pipeline
+Domain           : Financial Markets / Cryptocurrency
+Primary Source   : CoinGecko API  (https://api.coingecko.com/api/v3)  — free, no key
+Secondary Source : CryptoCompare API (https://min-api.cryptocompare.com) — free tier
+Data Format      : JSON (REST API responses)
+Update Frequency : Hourly ingestion (OHLCV per coin)
+Coins Tracked    : BTC, ETH, BNB, SOL, XRP, ADA, DOGE, MATIC, DOT, AVAX (top 10)
+Volume           : ~240 records/run (10 coins × 24 hours of OHLCV)
+Why Unique       : High-frequency financial time series — demonstrates deduplication,
+                   watermarking, SCD Type 2, volatility analytics. Rare in student portfolios.
+```
+
+### Medallion Breakdown — Crypto
+```
+Bronze : Raw OHLCV JSON per coin per hour — append-only, ingestion_timestamp added
+Silver : Deduplicate ticks, enforce schema, calculate returns & % change, flag anomalies
+Gold   : Daily market cap rankings, 7/30-day return leaderboard, volatility index, BTC dominance
+```
+
+### Business Questions This Pipeline Answers
+```
+1. Which top 10 coins had the highest 30-day returns?
+2. What is Bitcoin's dominance trend over the last 6 months?
+3. Which hours of the day have the highest trading volume?
+4. What is the volatility ranking of the top 20 cryptocurrencies?
+5. Which coins show mean-reverting vs momentum price patterns?
 ```
 
 ---
@@ -180,27 +200,29 @@ Examples:
 
 ---
 
-## 🌐 GitHub Repository (TO BE FILLED)
+## 🌐 GitHub Repository (LOCKED — Session 2)
 
 ```
-Repo URL    : [FILL AFTER CREATION]
+Repo URL    : https://github.com/mohdasjal1/azure-de-project
 Visibility  : Public (portfolio project)
-Branch      : main (protected), develop (integration)
+Default     : main
+Branch      : main (protected), develop (integration), feature/* (work branches)
+Remote Name : origin
 ```
 
 ---
 
 ## ✅ Build Progress Tracker
 
-- [ ] Azure Free Account created
-- [ ] Databricks Free Edition signup complete
-- [ ] GitHub repo initialized
+- [x] Azure Free Account created
+- [x] Databricks Free Edition signup complete
+- [x] GitHub repo initialized → https://github.com/mohdasjal1/azure-de-project
 - [x] Antigravity Skill created
-- [ ] Dataset selected
-- [ ] Project folder structure created in C:\azure-de-project
-- [ ] Bronze layer built
-- [ ] Silver layer built
-- [ ] Gold layer built
+- [x] Dataset selected → Crypto Market Microstructure (CoinGecko + CryptoCompare)
+- [x] Project folder structure created in C:\azure-de-project
+- [/] Bronze layer — IN PROGRESS (Session 2)
+- [ ] Silver layer
+- [ ] Gold layer
 - [ ] Unity Catalog governance configured
 - [ ] ADF pipelines built
 - [ ] CI/CD GitHub Actions set up
@@ -216,4 +238,4 @@ Be ready to explain these in interviews:
 2. **Why Medallion?** → Separation of concerns; raw data always preserved in Bronze; Gold is business-ready
 3. **Why Unity Catalog?** → Enterprise governance; row/column-level security; lineage tracking
 4. **Why ADF?** → Cloud-native orchestration; integrates with Databricks natively; monitoring built-in
-5. **Why this dataset?** → [FILL AFTER SELECTION — unique, domain-relevant, non-trivial]
+5. **Why crypto OHLCV?** → High-frequency financial time series forces you to handle deduplication, late-arriving records (watermarking), SCD Type 2 price history, and volatility analytics — patterns used in production fintech and trading data platforms. Rare in student portfolios.
